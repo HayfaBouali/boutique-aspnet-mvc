@@ -1,0 +1,26 @@
+@model WebApplicationtp2.Models.Product
+
+@{
+    ViewData["Title"] = "Supprimer l'article";
+    var photoPath = "~/images/" + (Model.Image ?? "noimage.jpg");
+}
+
+<div class="form-wrap">
+    <div class="form-card text-center">
+        <div class="form-card-icon">🗑️</div>
+        <h1>Supprimer cet article ?</h1>
+        <p class="form-sub">Cette action est définitive.</p>
+
+        <img src="@photoPath" asp-append-version="true" class="preview-img" style="max-height:180px;" alt="@Model.Name" />
+
+        <h3 class="mt-3">@Model.Name</h3>
+        <p class="mb-1"><span class="badge-categorie">@Model.Category.CategoryName</span></p>
+        <p class="prix">@Model.Price DT</p>
+        <p class="stock">En stock : @Model.QteStock</p>
+
+        <form asp-action="Delete" asp-route-id="@Model.ProductId" method="post" class="d-flex gap-2 justify-content-center mt-4">
+            <button type="submit" class="btn btn-danger btn-lg">Oui, supprimer</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">Annuler</a>
+        </form>
+    </div>
+</div>

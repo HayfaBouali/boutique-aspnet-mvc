@@ -1,0 +1,57 @@
+﻿@model WebApplicationtp2.Models.Order
+
+@{
+    ViewData["Title"] = "Commande confirmée";
+
+    string moyenPaiement = Model.PaymentMethod switch
+    {
+        "CreditCard" => "💳 Carte de crédit",
+        "Paypal" => "🅿️ PayPal",
+        "CashOnDelivery" => "💵 Paiement à la livraison",
+        _ => "Non précisé"
+    };
+}
+
+<div class="form-wrap">
+    <div class="form-card text-center">
+        <div class="form-card-icon">🎉</div>
+        <h1>Commande validée !</h1>
+        <p class="form-sub">Merci pour votre achat, @Model.CustomerName. Votre commande a bien été enregistrée.</p>
+
+        <div class="text-start mt-4">
+            <ul class="detail-info">
+                <li><strong>Numéro de commande :</strong> #@Model.Id</li>
+                <li><strong>Date :</strong> @Model.OrderDate.ToString("dd/MM/yyyy à HH:mm")</li>
+                <li><strong>Adresse de livraison :</strong> @Model.Address</li>
+                <li><strong>Mode de paiement :</strong> @moyenPaiement</li>
+                <li><strong>Montant total :</strong> <span class="prix">@Model.TotalAmount DT</span></li>
+            </ul>
+
+            @if (Model.Items != null && Model.Items.Any())
+            {
+                <h4 class="mt-4">Vos articles</h4>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Prix</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.Price DT</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg mt-3">Continuer mes achats</a>
+    </div>
+</div>

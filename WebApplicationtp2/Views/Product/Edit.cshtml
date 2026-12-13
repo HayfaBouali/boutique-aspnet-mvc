@@ -1,0 +1,79 @@
+@model WebApplicationtp2.ViewModels.EditViewModel
+
+@{
+    ViewData["Title"] = "Modifier l'article";
+    // Chemin de l'image actuelle du produit
+    var photoPath = "~/images/" + (Model.ExistingImagePath ?? "noimage.jpg");
+}
+
+<div class="form-wrap">
+    <div class="form-card">
+        <div class="form-card-icon">✏️</div>
+        <h1>Modifier l'article</h1>
+        <p class="form-sub">Mettez à jour les informations du produit.</p>
+
+        <form asp-controller="Product" asp-action="Edit" enctype="multipart/form-data" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            @* Champs cachés nécessaires à la soumission *@
+            <input hidden asp-for="ProductId" />
+            <input hidden asp-for="ExistingImagePath" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Nom du produit</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Price" class="form-label">Prix (DT)</label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="QteStock" class="form-label">Quantité en stock</label>
+                    <input asp-for="QteStock" class="form-control" />
+                    <span asp-validation-for="QteStock" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">Catégorie</label>
+                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ImagePath" class="form-label">Changer l'image</label>
+                <input asp-for="ImagePath" class="form-control" accept="image/*" />
+                <span asp-validation-for="ImagePath" class="text-danger"></span>
+                <div class="form-text">Dans ce TP, il faut choisir une image pour enregistrer la modification.</div>
+                <img id="preview" src="@photoPath" asp-append-version="true" class="preview-img" alt="Aperçu" />
+            </div>
+
+            <div class="d-flex gap-2 justify-content-center mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">Mettre à jour</button>
+                <a asp-action="Index" asp-controller="Product" class="btn btn-outline-secondary btn-lg">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Aperçu de la nouvelle image choisie
+        document.getElementById('ImagePath').addEventListener('change', function () {
+            var f = this.files && this.files[0];
+            if (!f) return;
+            var r = new FileReader();
+            r.onload = function (e) {
+                document.getElementById('preview').src = e.target.result;
+            };
+            r.readAsDataURL(f);
+        });
+    </script>
+}

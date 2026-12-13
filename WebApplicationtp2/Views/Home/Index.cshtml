@@ -1,0 +1,118 @@
+﻿@using WebApplicationtp2.Models
+
+@{
+    ViewData["Title"] = "Accueil";
+
+    var listeCateg = (ViewData["Categories"] as IEnumerable<Category>)?.ToList() ?? new List<Category>();
+    var nouveautes = ViewBag.Nouveautes as List<Product> ?? new List<Product>();
+    string[] icones = { "🧴", "🍫", "🧼", "🎀", "💄", "🛍️" };
+}
+
+<!-- ===== Bandeau principal ===== -->
+<section class="home-hero">
+    <span class="home-hero-badge">✿ Bienvenue</span>
+    <h1>Votre boutique en ligne, tout en douceur</h1>
+    <p>Des produits choisis avec soin, livrés chez vous. Parcourez les catégories et remplissez votre panier en quelques clics.</p>
+
+    <div class="home-hero-actions">
+        <a asp-controller="Product" asp-action="Index" class="btn btn-hero btn-lg">Découvrir les produits</a>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Panier" asp-action="Index" class="btn btn-hero-outline btn-lg">🛒 Voir mon panier</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-hero-outline btn-lg">Créer un compte</a>
+        }
+    </div>
+</section>
+
+<!-- ===== Nos atouts ===== -->
+<section class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col">
+        <div class="feature-box">
+            <span class="feature-icon">🚚</span>
+            <h6>Livraison à domicile</h6>
+            <p>Recevez votre commande chez vous.</p>
+        </div>
+    </div>
+    <div class="col">
+        <div class="feature-box">
+            <span class="feature-icon">💳</span>
+            <h6>Paiement simple</h6>
+            <p>Carte de crédit ou PayPal.</p>
+        </div>
+    </div>
+    <div class="col">
+        <div class="feature-box">
+            <span class="feature-icon">💝</span>
+            <h6>Produits sélectionnés</h6>
+            <p>Un choix soigné pour tous les jours.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Catégories ===== -->
+@if (listeCateg.Any())
+{
+    <h2 class="section-title">Nos catégories</h2>
+    <section class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+        @for (int i = 0; i < listeCateg.Count; i++)
+        {
+            <div class="col">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="@listeCateg[i].CategoryId" class="category-tile">
+                    <span class="category-icon">@icones[i % icones.Length]</span>
+                    <span>@listeCateg[i].CategoryName</span>
+                </a>
+            </div>
+        }
+    </section>
+}
+
+<!-- ===== Nouveautés ===== -->
+<h2 class="section-title">Nos nouveautés</h2>
+
+@if (nouveautes.Any())
+{
+    <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+        @foreach (var product in nouveautes)
+        {
+            var photoPath = "~/images/" + (product.Image ?? "noimage.jpg");
+
+            <div class="col">
+                <div class="card product-card h-100">
+                    <img class="card-img-top" src="@photoPath" asp-append-version="true" alt="@product.Name" />
+
+                    <div class="card-body">
+                        <span class="badge-categorie">@product.Category.CategoryName</span>
+                        <h5 class="card-title mt-2">@product.Name</h5>
+                        <div class="prix">@product.Price DT</div>
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId"
+                           class="btn btn-primary btn-sm m-1">Détails</a>
+                        <a asp-controller="Panier" asp-action="AddProduct" asp-route-id="@product.ProductId"
+                           class="btn btn-outline-secondary btn-sm m-1">Ajouter Au Panier</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
+
+    <div class="text-center mt-4">
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg">Voir tous les produits →</a>
+    </div>
+}
+else
+{
+    <p class="text-center text-muted">Aucun produit pour le moment. Revenez bientôt 🌸</p>
+}
+
+<!-- ===== Bandeau final ===== -->
+<section class="home-cta">
+    <h2>Envie de vous faire plaisir ?</h2>
+    <p class="mb-3">Parcourez toute la boutique et trouvez votre bonheur.</p>
+    <a asp-controller="Product" asp-action="Index" class="btn btn-hero btn-lg">Aller à la boutique</a>
+</section>

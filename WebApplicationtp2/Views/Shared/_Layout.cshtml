@@ -1,0 +1,139 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using WebApplicationtp2.Models.Help
+@inject SignInManager<IdentityUser> SignInManager
+@{
+    // Nombre d'articles dans le panier (affiché sur le bouton Mon Panier)
+    var nbArticles = ListeCart.Instance.Items.Sum(i => i.quantite);
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Boutique</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplicationtp2.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar boutique-nav navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+
+                <!-- Bouton qui ouvre / ferme le menu des catégories -->
+                <button class="btn btn-outline-primary me-2" type="button" id="toggleMenu" title="Catégories">
+                    <img src="~/images/categorie.png" alt="Ouvrir la liste des catégories" style="height:24px;" />
+                </button>
+
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">✿ Boutique</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse">
+
+                    <!-- Liens principaux -->
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Accueil</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">Boutique</a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Product" asp-action="Index">Tous les articles</a>
+                                </li>
+                                @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                                {
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Product" asp-action="Create">Nouvel Article</a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Administration</a>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="CreateRole">Create Role</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="ListRoles">List Roles</a>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Recherche -->
+                    <form class="d-flex me-3 my-2 my-lg-0" asp-area="" asp-controller="Product" asp-action="Search">
+                        <input class="form-control search-box me-2" type="search" placeholder="Rechercher un produit…" name="val">
+                        <button class="btn btn-secondary" type="submit">Rechercher</button>
+                    </form>
+
+                    <!-- Panier et compte -->
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <a class="btn btn-panier" asp-controller="Panier" asp-action="Index">
+                            🛒 Mon Panier
+                            @if (nbArticles > 0)
+                            {
+                                <span class="cart-count">@nbArticles</span>
+                            }
+                        </a>
+
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <span class="user-chip">✿ @User.Identity.Name</span>
+                            <form method="post" asp-controller="Account" asp-action="Logout" class="m-0">
+                                <button type="submit" class="btn btn-outline-primary btn-sm">Se déconnecter</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-primary btn-sm" asp-controller="Account" asp-action="Login">Connexion</a>
+                            <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Register">Créer un compte</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Menu latéral pour les catégories -->
+            <div class="col-md-2" id="sidebar" style="display: none;">
+                <p></p>
+                <ul class="list-group">
+                    @await Html.PartialAsync("_CategoriesMenu", ViewData["Categories"])
+                </ul>
+            </div>
+
+            <!-- Contenu principal -->
+            <div class="col-md-12" id="mainContent">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - Boutique - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/CustomScript.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

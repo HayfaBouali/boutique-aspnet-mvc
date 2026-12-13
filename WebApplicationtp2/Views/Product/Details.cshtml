@@ -1,0 +1,37 @@
+@model WebApplicationtp2.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    var photoPath = "~/images/" + (Model.Image ?? "noimage.jpg");
+}
+
+<div class="detail-card">
+    <div class="row g-0">
+        <div class="col-md-5 detail-img-wrap">
+            <img src="@photoPath" asp-append-version="true" alt="@Model.Name" />
+        </div>
+
+        <div class="col-md-7 p-4">
+            <span class="badge-categorie">@Model.Category.CategoryName</span>
+            <h1 class="mt-2">@Model.Name</h1>
+            <div class="price-big">@Model.Price DT</div>
+
+            <ul class="detail-info">
+                <li><strong>Catégorie :</strong> @Model.Category.CategoryName</li>
+                <li><strong>Disponibilité :</strong> @Model.QteStock en stock</li>
+            </ul>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <a asp-controller="Panier" asp-action="AddProduct" asp-route-id="@Model.ProductId"
+                   class="btn btn-primary btn-lg">🛒 Ajouter au panier</a>
+
+                @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-outline-primary btn-lg">Modifier</a>
+                }
+
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg">← Retour à la boutique</a>
+            </div>
+        </div>
+    </div>
+</div>

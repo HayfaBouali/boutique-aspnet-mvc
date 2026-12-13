@@ -1,0 +1,48 @@
+﻿@model WebApplicationtp2.ViewModels.RegisterViewModel
+
+@{
+    ViewBag.Title = "Créer un compte";
+}
+
+<div class="auth-wrap">
+    <div class="form-card">
+        <div class="form-card-icon">🌸</div>
+        <h1>Créer un compte</h1>
+        <p class="form-sub">Rejoignez la boutique en quelques secondes.</p>
+
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Adresse email</label>
+                <input asp-for="Email" class="form-control" placeholder="vous@exemple.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Mot de passe</label>
+                <input asp-for="Password" class="form-control" placeholder="Au moins 6 caractères" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ConfirmPassword" class="form-label">Confirmer le mot de passe</label>
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="Retapez le mot de passe" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100">Créer mon compte</button>
+        </form>
+
+        <p class="form-links">
+            Vous avez déjà un compte ?
+            <a asp-controller="Account" asp-action="Login">Se connecter</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

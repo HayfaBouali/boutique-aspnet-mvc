@@ -1,0 +1,18 @@
+﻿@{
+    ViewBag.Title = "Accès refusé";
+}
+
+<div class="form-card access-card">
+    <h1 class="text-danger">Accès refusé</h1>
+    <p class="form-sub">Vous n'avez pas la permission de voir cette page.</p>
+
+    <img src="~/images/noaccess.jpg" alt="Accès refusé" />
+
+    <div class="d-flex gap-2 justify-content-center flex-wrap mt-2">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Retour à l'accueil</a>
+        @if (User.Identity == null || !User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary">Se connecter</a>
+        }
+    </div>
+</div>

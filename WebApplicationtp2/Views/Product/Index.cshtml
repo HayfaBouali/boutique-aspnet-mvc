@@ -1,0 +1,73 @@
+@model IEnumerable<WebApplicationtp2.Models.Product>
+
+@{
+    ViewData["Title"] = "Liste des produits";
+}
+
+<div class="boutique-hero">
+    <h1>Notre boutique</h1>
+    <p>Découvrez nos produits préférés ✿</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <div style="font-size:4rem;">🌸</div>
+        <h3>Aucun produit trouvé</h3>
+        <p class="text-muted">Essayez une autre recherche ou une autre catégorie.</p>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary">Voir tous les produits</a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+        @foreach (var product in Model)
+        {
+            var photoPath = "~/images/" + (product.Image ?? "noimage.jpg");
+
+            <div class="col">
+                <div class="card product-card h-100">
+                    <img class="card-img-top imageThumbnail" src="@photoPath" asp-append-version="true" alt="@product.Name" />
+
+                    <div class="card-body">
+                        <span class="badge-categorie">@product.Category.CategoryName</span>
+                        <h5 class="card-title mt-2">@product.Name</h5>
+                        <div class="prix">@product.Price DT</div>
+                        <div class="stock">En stock : @product.QteStock</div>
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId"
+                           class="btn btn-primary btn-sm m-1">Détails</a>
+                        <a asp-controller="Panier" asp-action="AddProduct" class="btn btn-outline-secondary btn-sm m-1"
+                           asp-route-id="@product.ProductId">Ajouter Au Panier</a>
+
+                        @* Edit et Delete : réservés à l'Admin et au Manager *@
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                        {
+                            <a asp-action="Edit" asp-controller="Product" class="btn btn-outline-primary btn-sm m-1"
+                               asp-route-id="@product.ProductId">Edit</a>
+                            <a asp-action="Delete" asp-controller="Product" class="btn btn-danger btn-sm m-1"
+                               asp-route-id="@product.ProductId">Delete</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination : affichée seulement s'il y a plusieurs pages -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="pagination">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <a asp-action="Index" asp-route-categoryId="@ViewBag.CategoryId"
+                   asp-route-page="@i"
+                   class="btn @(i == ViewBag.CurrentPage ? "btn-primary" : "btn-outline-secondary") m-1">
+                    @i
+                </a>
+            }
+        </div>
+    }
+}
