@@ -1,41 +1,63 @@
 @model IEnumerable<WebApplicationtp2.Models.Category>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Catégories";
+    bool gestion = User.IsInRole("Admin") || User.IsInRole("Manager");
+
+    // Choisit l'icône selon le nom de la catégorie
+    string Icone(string nom)
+    {
+        var n = (nom ?? "").ToLower();
+        if (n.Contains("aliment")) return "🍫";
+        if (n.Contains("hygi")) return "🧴";
+        if (n.Contains("nettoy")) return "🧼";
+        if (n.Contains("meuble")) return "🛋️";
+        if (n.Contains("v\u00eat") || n.Contains("vet")) return "👗";
+        return "🛍️";
+    }
 }
 
-<h1>Index</h1>
+<div class="boutique-hero">
+    <h1>Nos catégories</h1>
+    <p>Parcourez la boutique par univers ✿</p>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.CategoryName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Products)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.CategoryName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Products)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.CategoryId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.CategoryId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.CategoryId">Delete</a>
-            </td>
-        </tr>
+@if (gestion)
+{
+    <div class="text-end mb-3">
+        <a asp-action="Create" class="btn btn-primary">+ Nouvelle catégorie</a>
+    </div>
 }
-    </tbody>
-</table>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <div style="font-size:4rem;">🌸</div>
+        <h3>Aucune catégorie pour le moment</h3>
+        @if (gestion)
+        {
+            <a asp-action="Create" class="btn btn-primary mt-2">Créer la première catégorie</a>
+        }
+    </div>
+}
+else
+{
+    foreach (var item in Model)
+    {
+        <div class="role-card">
+            <div class="role-name">@Icone(item.CategoryName) @item.CategoryName</div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="@item.CategoryId"
+                   class="btn btn-primary btn-sm">Voir les produits</a>
+
+                @if (gestion)
+                {
+                    <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn btn-outline-secondary btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-outline-primary btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-danger btn-sm">Supprimer</a>
+                }
+            </div>
+        </div>
+    }
+}

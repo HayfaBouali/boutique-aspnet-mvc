@@ -34,9 +34,7 @@ namespace WebApplicationtp2.Controllers
         {
             Product pp = productRepository.GetById(id);
             ListeCart.Instance.AddItem(pp);
-            ViewBag.Liste = ListeCart.Instance.Items;
-            ViewBag.total = ListeCart.Instance.GetSubTotal();
-            return View();
+            return RedirectToAction("Index");
         }
 
         [HttpPost]

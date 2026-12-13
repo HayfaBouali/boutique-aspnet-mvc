@@ -678,3 +678,167 @@ a {
 .pay-input:focus-visible + .pay-option {
     outline: 3px solid var(--violet);
 }
+/* ===== Marges générales ===== */
+main[role="main"] {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+#sidebar {
+    padding-left: 1.25rem;
+}
+
+/* ===== Panier ===== */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--ombre);
+    margin-bottom: 1rem;
+}
+
+.cart-img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: var(--lilas);
+    padding: 8px;
+}
+
+.cart-info {
+    flex: 1;
+}
+
+.cart-unit {
+    color: #8a7597;
+    font-size: 0.85rem;
+}
+
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.qty-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lilas);
+    color: var(--violet-fonce);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .qty-btn:hover {
+        background: var(--rose);
+        color: #ffffff;
+    }
+
+.qty-value {
+    min-width: 28px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.cart-line-total {
+    min-width: 90px;
+    font-weight: 700;
+    color: var(--rose);
+    font-size: 1.1rem;
+}
+
+.cart-remove {
+    color: #b0a0bd;
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+
+    .cart-remove:hover {
+        color: #d6336c;
+    }
+
+.summary-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: var(--ombre);
+    border-top: 6px solid var(--rose);
+    position: sticky;
+    top: 1rem;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+}
+
+.summary-total {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--rose);
+}
+
+@media (max-width: 767px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}
+
+/* ===== Administration : rôles ===== */
+.role-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1rem 1.3rem;
+    box-shadow: var(--ombre);
+    margin-bottom: 0.9rem;
+}
+
+.role-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--violet-fonce);
+}
+
+.role-id {
+    font-size: 0.75rem;
+    color: #a090b0;
+    word-break: break-all;
+}
+
+.user-check {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--lilas);
+    border-radius: 14px;
+    margin-bottom: 0.6rem;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+    .user-check:hover {
+        background: var(--rose-clair);
+        border-color: var(--rose);
+    }
+
+.form-check-input:checked {
+    background-color: var(--rose);
+    border-color: var(--rose);
+}

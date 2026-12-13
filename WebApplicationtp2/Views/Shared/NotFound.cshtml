@@ -1,9 +1,11 @@
 ﻿@{
-    ViewBag.Title = "Not Found";
+    ViewBag.Title = "Introuvable";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Not Found</h1>
-    <h3 class="text-danger">@ViewBag.ErrorMessage</h3>
-    <a asp-controller="Admin" asp-action="ListRoles" class="btn btn-primary mt-3">Back to List Roles</a>
+<div class="form-card access-card">
+    <div class="form-card-icon">🔍</div>
+    <h1>Introuvable</h1>
+    <p class="form-sub">@ViewBag.ErrorMessage</p>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Retour à l'accueil</a>
 </div>

@@ -5,7 +5,18 @@
 
     var listeCateg = (ViewData["Categories"] as IEnumerable<Category>)?.ToList() ?? new List<Category>();
     var nouveautes = ViewBag.Nouveautes as List<Product> ?? new List<Product>();
-    string[] icones = { "🧴", "🍫", "🧼", "🎀", "💄", "🛍️" };
+
+    // Choisit l'icône selon le nom de la catégorie
+    string Icone(string nom)
+    {
+        var n = (nom ?? "").ToLower();
+        if (n.Contains("aliment")) return "🍫";
+        if (n.Contains("hygi")) return "🧴";
+        if (n.Contains("nettoy")) return "🧼";
+        if (n.Contains("meuble")) return "🛋️";
+        if (n.Contains("v\u00eat") || n.Contains("vet")) return "👗";
+        return "🛍️";
+    }
 }
 
 <!-- ===== Bandeau principal ===== -->
@@ -41,7 +52,7 @@
         <div class="feature-box">
             <span class="feature-icon">💳</span>
             <h6>Paiement simple</h6>
-            <p>Carte de crédit ou PayPal.</p>
+            <p>Carte, PayPal ou à la livraison.</p>
         </div>
     </div>
     <div class="col">
@@ -57,12 +68,12 @@
 @if (listeCateg.Any())
 {
     <h2 class="section-title">Nos catégories</h2>
-    <section class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    <section class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 justify-content-center">
         @for (int i = 0; i < listeCateg.Count; i++)
         {
             <div class="col">
                 <a asp-controller="Product" asp-action="Index" asp-route-categoryId="@listeCateg[i].CategoryId" class="category-tile">
-                    <span class="category-icon">@icones[i % icones.Length]</span>
+                    <span class="category-icon">@Icone(listeCateg[i].CategoryName)</span>
                     <span>@listeCateg[i].CategoryName</span>
                 </a>
             </div>
